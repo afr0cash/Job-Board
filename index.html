@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 46 · Job Board UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Day 46 · 100 Days of Code</p>
+        <h1>Job Board</h1>
+        <p class="subtitle">Discover curated opportunities across product, design, and engineering.</p>
+      </div>
+      <button class="primary" type="button" id="postJobBtn">Post a role</button>
+    </header>
+
+    <main class="layout">
+      <section class="filters">
+        <label class="search" for="searchInput">
+          <input id="searchInput" type="search" placeholder="Search roles, companies, keywords" />
+          <span>⌘K</span>
+        </label>
+
+        <div class="chips" id="chipGroup"></div>
+
+        <div class="filter-row">
+          <select id="locationSelect">
+            <option value="all">All locations</option>
+          </select>
+          <select id="teamSelect">
+            <option value="all">Any team</option>
+          </select>
+          <select id="typeSelect">
+            <option value="all">Any type</option>
+            <option value="full-time">Full time</option>
+            <option value="contract">Contract</option>
+            <option value="internship">Internship</option>
+          </select>
+        </div>
+
+        <button class="ghost" id="clearFilters" type="button">Reset filters</button>
+      </section>
+
+      <section class="results">
+        <header class="results__header">
+          <div>
+            <p class="label">Open roles</p>
+            <p class="muted" id="resultCount">0 jobs</p>
+          </div>
+          <button class="ghost" id="sortBtn" type="button">Most recent</button>
+        </header>
+
+        <div class="jobs" id="jobList"></div>
+      </section>
+
+      <aside class="job-panel" id="jobPanel">
+        <div class="job-panel__meta">
+          <p class="label" id="panelTeam">Team</p>
+          <h2 id="panelTitle">Select a role</h2>
+          <p class="subtitle" id="panelCompany">Pick a job to see more details.</p>
+          <div class="pill-group" id="panelTags"></div>
+        </div>
+        <div class="job-panel__details" id="panelDetails">
+          <p class="muted">Role overview will appear here.</p>
+        </div>
+        <div class="job-panel__actions">
+          <button class="ghost" id="saveBtn" type="button">Save</button>
+          <button class="primary" id="applyBtn" type="button">Apply</button>
+        </div>
+      </aside>
+    </main>
+
+    <template id="jobCardTemplate">
+      <article class="job-card">
+        <div class="job-card__top">
+          <div>
+            <p class="company"></p>
+            <h3 class="title"></h3>
+          </div>
+          <span class="badge">New</span>
+        </div>
+        <div class="job-card__meta">
+          <span class="meta location"></span>
+          <span class="meta team"></span>
+          <span class="meta type"></span>
+        </div>
+        <p class="summary"></p>
+      </article>
+    </template>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
